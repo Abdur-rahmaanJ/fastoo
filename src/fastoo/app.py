@@ -11,7 +11,12 @@ base_path = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, base_path)
 
 def include_router(app):
-    for module in get_folders("./modules"):
+    modules_dir = os.path.join(base_path, "modules")
+    if not os.path.isdir(modules_dir):
+        return
+    for module in get_folders(modules_dir):
+        if module.startswith(".") or module == "__pycache__":
+            continue
         module_view = importlib.import_module(f"modules.{module}.view")
         try:
             getattr(module_view, "router")
