@@ -43,33 +43,25 @@ Database env vars: `FASTOO_DATABASE_URL` (default
 
 ### Render templates 
 
-consider this
+consider this — layout after `fastoo new blog -m`
 
 ```
-.
-├── api
-│   ├── __init__.py
-│   ├── module.py
-│   └── templates.py
+blog/
 ├── app.py
-├── cli.py
 ├── config.py
+├── database.py
 ├── __init__.py
 ├── init.py
-├── database.py
-├── modules
-│   └── auth
-│       ├── business.py
-│       ├── models.py
-│       ├── templates
-│       │   └── abc.html
-│       └── view.py
-└── templates
-    └── themes
-        ├── back
-        └── front
-            └── dingy
-                └── index.html
+├── requirements.txt
+└── modules
+    └── www
+        ├── business.py
+        ├── forms.py
+        ├── info.toml
+        ├── models.py
+        ├── templates
+        │   └── index.html
+        └── view.py
 ```
 
 imports 
@@ -90,7 +82,7 @@ from pydantic_settings import BaseSettings
 from init import get_settings
 
 ```
-If we set render_own_templates to True, render_template will look in a folder called templates in the mdoules folder 
+If we set render_own_templates to True, render_template will look in a folder called templates in the modules folder 
 
 ```python
 
@@ -168,17 +160,29 @@ url_prefix = "/auth"
 A module includes 
 
 - view.py
-- forms.py # stafrlette-wtforms
+- forms.py # starlette-wtf forms
 - models.py 
 - info.toml
 - business.py # view logic goes here
 
 ## Validation
 
-fastoo.api.validation has these helpful features
+fastoo.api.validators has these helpful features
 
 - verify_slug # for wtf forms
 - is_valid_url
 - is_valid_slug
 - is_empty_str
-- is_alpha_num_underscore 
+- is_alpha_num_underscore
+
+## Errors
+
+All fastoo errors derive from `FastooError`:
+
+```python
+from fastoo.api.errors import FastooError, ModuleError
+```
+
+- `ModuleError` — module missing/misconfigured (info.toml, router)
+- `FastooError` — base class, e.g. `render_template` called outside
+  `with module.set(request)` 
