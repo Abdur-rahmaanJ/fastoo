@@ -21,14 +21,18 @@ def include_router(app):
 
 
 from contextlib import asynccontextmanager
+import logging
 from fastoo.api.database import init_db
+
+logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     try:
         await init_db()
-    except Exception as e:
-        print(f"Database init failed: {e}")
+    except Exception:
+        logger.exception("fastoo> database init failed")
+        raise
     yield
 
 
