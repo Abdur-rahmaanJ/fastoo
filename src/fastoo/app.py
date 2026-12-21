@@ -20,8 +20,20 @@ def include_router(app):
         app.include_router(module_view.router, prefix="")  
 
 
+from contextlib import asynccontextmanager
+from fastoo.api.database import init_db
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        await init_db()
+    except Exception as e:
+        print(f"Database init failed: {e}")
+    yield
+
+
 def create_application():
-    app = FastAPI()
+    app = FastAPI(lifespan=lifespan)
     include_router(app)
     return app
 

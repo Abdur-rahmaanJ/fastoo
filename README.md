@@ -51,6 +51,7 @@ consider this
 ├── config.py
 ├── __init__.py
 ├── init.py
+├── database.py
 ├── modules
 │   └── auth
 │       ├── business.py
@@ -111,6 +112,43 @@ from fastoo import render_template
 ...
 
     return render_template("template/path", {}, request, directory="custom/templates/path")
+```
+
+## Database Support (SQLModel)
+
+Fastoo includes built-in support for **SQLModel** (async with `aiosqlite`).
+`database.py` is included in your project root.
+
+### Defining Models
+
+In your `modules/yourmodule/models.py`:
+
+```python
+from typing import Optional
+from sqlmodel import Field, SQLModel
+
+class Hero(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    name: str
+    secret_name: str
+    age: Optional[int] = None
+```
+
+### Using the Session
+
+In your `view.py`:
+
+```python
+from database import get_session
+from sqlmodel import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import Depends
+
+@router.get("/heroes")
+async def read_heroes(session: AsyncSession = Depends(get_session)):
+    result = await session.exec(select(Hero))
+    heroes = result.all()
+    return heroes
 ```
 
 ## Modules
