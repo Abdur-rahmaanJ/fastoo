@@ -21,7 +21,7 @@ dependencies = [
     "jinja2",
     "uvicorn",
     "pydantic-settings",
-    "toml",
+    "tomli; python_version < '3.11'",
     "starlette-wtf",
     "sqlmodel",
     "sqlalchemy[asyncio]",

@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from fastoo.api.errors import ModuleError
 from fastoo.api.file import get_folders
 
 # from modules.auth.view import router as login_router   #new 
@@ -24,7 +25,7 @@ def include_router(app):
         try:
             getattr(module_view, "router")
         except AttributeError:
-            raise Exception(f"fastoo error> module {module} should contain a router")
+            raise ModuleError(f"fastoo error> module {module} should contain a router")
         app.include_router(module_view.router, prefix="")  
 
 
