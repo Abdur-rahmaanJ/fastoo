@@ -1,4 +1,3 @@
-from typing import Optional
 
 import pytest
 from sqlmodel import Field, SQLModel, select
@@ -7,7 +6,7 @@ from fastoo.api.database import get_session, init_db
 
 
 class Item(SQLModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     name: str
 
 

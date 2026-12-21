@@ -4,14 +4,14 @@
 
 A powerful framework for dealing with FastAPI apps. 
 
-It includes various utilities for building big FastAPI apps, inclding templates and modules.
+It includes various utilities for building big FastAPI apps, including templates and modules.
 
 ## Quickstart
 
 -m means add default modules
 
 ```
-python -m pip install fastoo==0.1.4
+python -m pip install fastoo
 fastoo new blog -m
 cd blog
 uvicorn app:app --reload
@@ -31,9 +31,14 @@ Can be changed to what we want. Default is /module_name
 
 ### Configs
 
-Define configuration profile in init (development, production, testing)
+Profile picked by env var `FASTOO_ENV` (development, production, testing).
+Default is development. Values read from env / `.env` too
+(`APP_NAME`, `ADMIN_EMAIL`, `ITEMS_PER_USER`).
 
 In your apps import get_settings from init
+
+Database env vars: `FASTOO_DATABASE_URL` (default
+`sqlite+aiosqlite:///./database.db`), `FASTOO_SQL_ECHO=1` to log SQL.
 
 
 ### Render templates 
