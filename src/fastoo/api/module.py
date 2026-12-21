@@ -1,6 +1,8 @@
 import os
+
 from fastoo.api.templates import render_template
 from fastoo.api.verify import verify_module
+
 
 class ReqMan:
     def __init__(self, module, request):

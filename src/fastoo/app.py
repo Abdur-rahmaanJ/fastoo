@@ -1,9 +1,12 @@
-from fastapi import FastAPI
-from fastoo.api.file import get_folders
-
 import importlib
-import os 
-import sys 
+import logging
+import os
+import sys
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from fastoo.api.file import get_folders
 
 # from modules.auth.view import router as login_router   #new 
 
@@ -25,9 +28,12 @@ def include_router(app):
         app.include_router(module_view.router, prefix="")  
 
 
-from contextlib import asynccontextmanager
-import logging
-from fastoo.api.database import init_db
+if __package__:
+    # installed package: fastoo.app
+    from fastoo.api.database import dispose_db, init_db
+else:
+    # scaffolded project: flat layout, database.py at project root
+    from database import dispose_db, init_db
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +45,7 @@ async def lifespan(app: FastAPI):
         logger.exception("fastoo> database init failed")
         raise
     yield
+    await dispose_db()
 
 
 def create_application():

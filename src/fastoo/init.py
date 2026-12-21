@@ -2,13 +2,16 @@ from functools import lru_cache
 
 if __package__:
     # installed package: fastoo.init
-    from fastoo.config import profiles
+    from fastoo.config import get_profile, profiles
 else:
     # scaffolded project: flat layout, config.py at project root
-    from config import profiles
+    from config import get_profile, profiles
 
-settings = profiles["development"]()
 
-@lru_cache()
+@lru_cache
 def get_settings():
-    return settings
+    return profiles[get_profile()]()
+
+
+# backward compat: settings resolved at import
+settings = get_settings()
