@@ -1,11 +1,9 @@
-import pytest
-import asyncio
 from typing import Optional
 
-import anyio
-from sqlmodel import SQLModel, Field, select
+import pytest
+from sqlmodel import Field, SQLModel, select
 
-from fastoo.api.database import init_db, get_session
+from fastoo.api.database import get_session, init_db
 
 
 class Item(SQLModel, table=True):

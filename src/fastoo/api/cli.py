@@ -1,14 +1,14 @@
-import click 
-import os 
+import os
 import sys
-from shutil import copytree
-from shutil import ignore_patterns
 from pathlib import Path
-from fastoo import __version__
+from shutil import copytree, ignore_patterns
 from string import Template
 
-from fastoo.api.file import trymkfile
-from fastoo.api.file import trymkdir
+import click
+
+from fastoo import __version__
+from fastoo.api.file import trymkdir, trymkfile
+
 
 @click.group()
 def cli():
@@ -72,21 +72,18 @@ def module(name, verbose):
     '''
     Create new module
     '''
-    src_fastoo = Path(__file__).parent.parent.absolute()
     here = os.getcwd()
 
     # verify if in correct folder
-    if not "app.py" in os.listdir(os.getcwd()):
+    if "app.py" not in os.listdir(os.getcwd()):
         sys.exit("fastoo> Please use this command in the correct directory, missing app.py")
-    if not "cli.py" in os.listdir(os.getcwd()):
-        sys.exit("fastoo> Please use this command in the correct directory, missing cli.py")
-    if not "config.py" in os.listdir(os.getcwd()):
+    if "config.py" not in os.listdir(os.getcwd()):
         sys.exit("fastoo> Please use this command in the correct directory, missing config.py")
     
     # create modules folder if not there
     try:
         os.mkdir("modules")
-    except:
+    except FileExistsError:
         pass 
 
     # create new module
@@ -96,7 +93,6 @@ def module(name, verbose):
     ## create view.py
     trymkfile(
         os.path.join(module_path, "view.py"),"""
-from fastoo import render_template
 from fastoo.api.module import Module
 
 from fastapi import APIRouter
@@ -116,7 +112,7 @@ router = APIRouter(prefix=module.url_prefix, include_in_schema=False)
 
 @router.get("/")
 def login(request: Request, settings: Annotated[BaseSettings, Depends(get_settings)]):
-    with module.set(request) as m:
+    with module.set(request):
         return module.render_template("index.html", {"app_name": settings.app_name})
 """)
     ## create business.py
