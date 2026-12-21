@@ -40,7 +40,6 @@ class Module:
         if self.request is None:
             raise Exception("Please call <with module.set(request) as m:> to set the current request")
         
-        print(self.templates)
         return render_template(path, template_vars, self.request, directory=self.templates)
         
     

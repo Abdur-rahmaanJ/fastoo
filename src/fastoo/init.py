@@ -1,5 +1,11 @@
-from config import profiles 
 from functools import lru_cache
+
+if __package__:
+    # installed package: fastoo.init
+    from fastoo.config import profiles
+else:
+    # scaffolded project: flat layout, config.py at project root
+    from config import profiles
 
 settings = profiles["development"]()
 
