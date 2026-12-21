@@ -1,7 +1,7 @@
 import os
 import sys
 from pathlib import Path
-from shutil import copytree, ignore_patterns
+from shutil import copyfile, copytree, ignore_patterns
 from string import Template
 
 import click
@@ -47,7 +47,14 @@ def new(projname, verbose, modules):
             "pyproject.toml",
             "modules",
             "static",
+            "templates",
         ),
+    )
+
+    # database.py lives in fastoo.api, scaffold needs flat copy
+    copyfile(
+        os.path.join(src_fastoo, "api", "database.py"),
+        os.path.join(project_path, "database.py"),
     )
 
     if modules_flag:
